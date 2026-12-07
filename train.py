@@ -139,19 +139,24 @@ def run_training() -> None:
     wrong.insert(0, "실제 대여수준", y_test)
     wrong["예측 대여수준"] = predictions
     wrong = wrong.loc[wrong["실제 대여수준"] != wrong["예측 대여수준"]]
+    wrong_examples_path = RESULTS_DIR / "wrong_examples.csv"
+    model_path = RESULTS_DIR / "model.joblib"
     wrong.to_csv(
-        RESULTS_DIR / "wrong_examples.csv",
+        wrong_examples_path,
         index=False,
         encoding="utf-8-sig",
     )
-    joblib.dump(selected_model, RESULTS_DIR / "model.joblib")
+    joblib.dump(selected_model, model_path)
 
     print(f"selected model: {selected_name}")
     print("confusion matrix (rows=true, columns=predicted; labels=적음, 많음)")
     print(matrix)
     print(f"wrong test examples: {len(wrong)}")
-    print(f"model saved: {RESULTS_DIR / 'model.joblib'}")
-    print(f"wrong examples saved: {RESULTS_DIR / 'wrong_examples.csv'}")
+    print(f"model saved: {model_path.relative_to(PROJECT_DIR).as_posix()}")
+    print(
+        "wrong examples saved: "
+        f"{wrong_examples_path.relative_to(PROJECT_DIR).as_posix()}"
+    )
 
 
 def main() -> None:

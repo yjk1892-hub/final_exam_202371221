@@ -11,5 +11,5 @@ confusion matrix (rows=true, columns=predicted; labels=적음, 많음)
 [[84 15]
  [12 34]]
 wrong test examples: 27
-model saved: C:\Users\yjk18\Documents\basic_DL\기말_프로젝트\results\model.joblib
-wrong examples saved: C:\Users\yjk18\Documents\basic_DL\기말_프로젝트\results\wrong_examples.csv
+model saved: results/model.joblib
+wrong examples saved: results/wrong_examples.csv
