@@ -1,0 +1,15 @@
+random_state: 42
+train rows: 433
+test rows: 145
+accuracies (train / test)
+model                train    test
+Majority baseline  0.686 0.683
+Logistic regression 0.774 0.724
+MLP (32, 16)       0.993 0.814
+selected model: MLP (32, 16)
+confusion matrix (rows=true, columns=predicted; labels=적음, 많음)
+[[84 15]
+ [12 34]]
+wrong test examples: 27
+model saved: C:\Users\yjk18\Documents\basic_DL\기말_프로젝트\results\model.joblib
+wrong examples saved: C:\Users\yjk18\Documents\basic_DL\기말_프로젝트\results\wrong_examples.csv
